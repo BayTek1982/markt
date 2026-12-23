@@ -255,7 +255,7 @@ async function fxRates(){if(D.fx&&Date.now()-D.fxT<36e5)return D.fx;
     try{const j=await getJSON(u,8000);if(j&&j.rates&&j.rates.USD){D.fxT=Date.now();return D.fx=j.rates}}catch(e){}}
   return D.fx}
 const LONG={};
-function longHist(s){return LONG[s]||(LONG[s]=getJSON("https://raw.githubusercontent.com/BayTek1982/coin-scanner/main/data/srisk/"+encodeURIComponent(fn(s))+".json?t="+Math.floor(Date.now()/864e5),30000).then(j=>j.d.map(x=>({t:x[0]*864e5,c:x[1]}))).catch(()=>null))}
+function longHist(s){return LONG[s]||(LONG[s]=getJSON("https://raw.githubusercontent.com/BayTek1982/coin-scanner/srisk-data/"+encodeURIComponent(fn(s))+".json?t="+Math.floor(Date.now()/864e5),30000).then(j=>j.d.map(x=>({t:x[0]*864e5,c:x[1]}))).catch(()=>null))}
 
 const parse=id=>({m:id[0],s:id.slice(2)});
 const valid=id=>/^[ak]:[A-Za-z0-9.^=\-]{1,15}$/.test(id);
